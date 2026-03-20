@@ -1,0 +1,4 @@
+interface:
+  display_name: "Apple Native Transcribe"
+  short_description: "Native macOS 26+ local audio transcription"
+  default_prompt: "Use $apple-native-transcribe to transcribe a local audio file on macOS 26 or newer."

@@ -83,12 +83,13 @@ FORMULA_PATH="${FORMULA_DIR}/apple-native-transcribe.rb"
 
 cat > "${FORMULA_PATH}" <<EOF
 class AppleNativeTranscribe < Formula
-  desc "Native macOS 26 transcription via Apple's SpeechAnalyzer"
+  desc "Native macOS 26+ transcription via Apple's SpeechAnalyzer"
   homepage "https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}"
   url "${URL}"
   sha256 "${SHA256}"
   version "${VERSION}"
 
+  depends_on macos: :tahoe
   depends_on arch: :arm64
 
   def install

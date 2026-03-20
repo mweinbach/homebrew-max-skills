@@ -1,6 +1,14 @@
 # macos-transcribe
 
-Native macOS 26 CLI transcription using Apple's `SpeechAnalyzer` and `SpeechTranscriber`.
+Native macOS 26+ CLI transcription using Apple's `SpeechAnalyzer` and `SpeechTranscriber`.
+
+This tool only supports macOS 26 or newer.
+
+Preferred install path:
+
+```bash
+brew install mweinbach/max-skills/apple-native-transcribe
+```
 
 To install the binary onto your `PATH`, run:
 

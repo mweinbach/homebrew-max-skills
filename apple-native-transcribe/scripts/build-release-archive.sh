@@ -7,6 +7,9 @@ PACKAGE_DIR="${REPO_ROOT}/playground/macos-transcribe"
 PRODUCT_NAME="macos-transcribe"
 INSTALL_NAME="apple-native-transcribe"
 
+# Guard packaging against unsupported hosts before invoking SwiftPM.
+source "${SCRIPT_DIR}/lib/platform.sh"
+
 run_swift_build() {
   local build_log
   build_log="$(mktemp)"
@@ -62,6 +65,7 @@ if [[ -z "${VERSION}" ]]; then
   exit 64
 fi
 
+require_macos_26
 run_swift_build
 
 BINARY_PATH="${PACKAGE_DIR}/.build/release/${PRODUCT_NAME}"

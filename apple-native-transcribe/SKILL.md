@@ -1,35 +1,29 @@
 ---
 name: "apple-native-transcribe"
-description: "Transcribe local audio with Apple's native SpeechAnalyzer and SpeechTranscriber APIs on macOS 26 using the repo's Swift CLI."
+description: "Transcribe local audio files with Apple's native SpeechAnalyzer and SpeechTranscriber APIs using the installed apple-native-transcribe CLI. Use when a task needs on-device speech-to-text for local audio on macOS 26 or newer. Prefer installing with brew install mweinbach/max-skills/apple-native-transcribe. Do not use on Linux, Windows, or macOS versions earlier than 26."
 ---
 
 # Apple Native Transcribe
 
-Use the installed `apple-native-transcribe` command when you need speech-to-text from a local audio file on macOS 26. Keep the contract simple: pass an input file, an output directory, and a format. Treat everything else as debug-only.
-
-## When to use
-
-- Transcribing local `.mp3`, `.m4a`, `.wav`, or similar audio files.
-- Producing machine-readable transcript artifacts a model can inspect.
-- Using Apple's on-device Speech framework instead of a cloud transcription API.
+Use this skill only on macOS 26 or newer. Keep the contract simple: pass an input file, an output directory, and a format. Treat everything else as debug-only.
 
 ## Ensure Installed
 
 Before using the CLI, make sure `apple-native-transcribe` is available on `PATH`.
 
-Preferred install path once the repo is published:
+Preferred install path:
 
 ```bash
 brew install mweinbach/max-skills/apple-native-transcribe
 ```
 
-If you are working inside this repo checkout and the command is still missing, install it yourself with:
+If you are working inside this repo checkout and want the skill to install the CLI for you, run:
 
 ```bash
 bash ./apple-native-transcribe/scripts/ensure-installed.sh
 ```
 
-The installer places the binary in the Homebrew prefix when available, typically `/opt/homebrew/bin/apple-native-transcribe`.
+`ensure-installed.sh` tries the Homebrew tap install first and only falls back to a repo-local build if Homebrew is unavailable or the tap install fails.
 
 Do this as part of the skill flow. Do not ask the user to perform the install step manually unless the install fails.
 
@@ -97,7 +91,7 @@ apple-native-transcribe --list-locales
 
 ## Packaging Notes
 
-- The CLI uses Apple's `SpeechAnalyzer` + `SpeechTranscriber` APIs from the macOS 26 `Speech` framework.
+- The CLI only supports macOS 26 or newer and uses Apple's `SpeechAnalyzer` + `SpeechTranscriber` APIs from the macOS 26 `Speech` framework.
 - Local install helper: `bash ./apple-native-transcribe/scripts/install-system-wide.sh`
 - Homebrew/package prep script: `bash ./apple-native-transcribe/scripts/prepare-homebrew-release.sh --version <version> --github-owner <owner> --github-repo <repo>`
 - Homebrew formula path: `Formula/apple-native-transcribe.rb`
