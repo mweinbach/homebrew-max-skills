@@ -2,8 +2,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
-PACKAGE_DIR="${REPO_ROOT}/playground/macos-transcribe"
+PACKAGE_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 PRODUCT_NAME="macos-transcribe"
 INSTALL_NAME="apple-native-transcribe"
 
@@ -23,8 +22,8 @@ run_swift_build() {
 usage() {
   cat <<'EOF'
 Usage:
-  bash ./apple-native-transcribe/scripts/install-system-wide.sh
-  bash ./apple-native-transcribe/scripts/install-system-wide.sh --prefix /custom/prefix
+  bash ./playground/macos-transcribe/scripts/install-system-wide.sh
+  bash ./playground/macos-transcribe/scripts/install-system-wide.sh --prefix /custom/prefix
 EOF
 }
 

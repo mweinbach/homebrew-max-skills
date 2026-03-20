@@ -13,19 +13,19 @@ brew install mweinbach/max-skills/apple-native-transcribe
 To install the binary onto your `PATH`, run:
 
 ```bash
-bash ./apple-native-transcribe/scripts/install-system-wide.sh
+bash ./playground/macos-transcribe/scripts/install-system-wide.sh
 ```
 
 To bundle the compiled binary into a single self-extracting shell script, run:
 
 ```bash
-bash ./apple-native-transcribe/scripts/package-standalone.sh
+bash ./playground/macos-transcribe/scripts/package-standalone.sh
 ```
 
 To prepare a GitHub release artifact and Homebrew formula, run:
 
 ```bash
-bash ./apple-native-transcribe/scripts/prepare-homebrew-release.sh \
+bash ./playground/macos-transcribe/scripts/prepare-homebrew-release.sh \
   --version 0.1.0 \
   --github-owner your-user \
   --github-repo your-repo

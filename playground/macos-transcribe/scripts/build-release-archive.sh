@@ -2,8 +2,8 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
-PACKAGE_DIR="${REPO_ROOT}/playground/macos-transcribe"
+PACKAGE_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
+REPO_ROOT="$(cd "${PACKAGE_DIR}/../.." && pwd)"
 PRODUCT_NAME="macos-transcribe"
 INSTALL_NAME="apple-native-transcribe"
 
@@ -24,7 +24,7 @@ run_swift_build() {
 usage() {
   cat <<'EOF'
 Usage:
-  bash ./apple-native-transcribe/scripts/build-release-archive.sh --version 0.1.0 [--output-dir ./dist]
+  bash ./playground/macos-transcribe/scripts/build-release-archive.sh --version 0.1.0 [--output-dir ./dist]
 EOF
 }
 
